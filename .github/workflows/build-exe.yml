@@ -1,0 +1,21 @@
+name: Build cf2mr.exe
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --noconsole --clean --name cf2mr cf2mr.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cf2mr-exe
+          path: dist/cf2mr.exe
